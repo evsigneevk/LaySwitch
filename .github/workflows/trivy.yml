@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Scans the repository filesystem for:
       # - Known CVEs in detected packages/binaries
@@ -35,7 +35,7 @@ jobs:
           severity: CRITICAL,HIGH,MEDIUM
 
       - name: Upload results to GitHub Security
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@v4.37.3
         if: always()
         with:
           sarif_file: trivy-results.sarif
